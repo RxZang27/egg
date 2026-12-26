@@ -1,0 +1,10 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "egg-scoop-2570": {
+      ".read": true,
+      ".write": true
+    }
+  }
+}

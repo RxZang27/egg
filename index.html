@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ตักไข่ลุ้นโชค · ถุงเงินเภสัช สวัสดีปีใหม่ 2570</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Mali:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/player.css">
+</head>
+<body>
+<div class="bunting" id="bunting" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="badge" aria-hidden="true"><img src="assets/mascot-fair.jpg" alt=""></div>
+  <p class="brand">ถุงเงินเภสัช</p>
+  <h1>ตักไข่ลุ้นโชค</h1>
+  <p class="greet">สวัสดีปีใหม่ 2570<small>Happy New Year 2026</small></p>
+</header>
+
+<main class="stage">
+  <figure class="poster" id="poster">
+    <img src="assets/mascot-fair.jpg" alt="มาสคอตถุงเงินเภสัชเที่ยวงานวัด">
+    <figcaption>เที่ยวงานวัดกับถุงเงินเภสัช</figcaption>
+  </figure>
+
+  <section class="stall" aria-label="ตักไข่">
+    <div class="awning"></div>
+    <div class="rim">
+      <div class="tub" id="tub">
+        <div class="pool" id="pool"></div>
+        <div class="scoop" id="scoop" aria-hidden="true">
+          <svg viewBox="0 0 100 100">
+            <defs><clipPath id="sc"><circle cx="35" cy="65" r="28"/></clipPath></defs>
+            <line x1="52" y1="48" x2="97" y2="6" stroke="#8a5a1f" stroke-width="7" stroke-linecap="round"/>
+            <line x1="52" y1="48" x2="97" y2="6" stroke="#d9a65a" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="35" cy="65" r="28" fill="rgba(255,255,255,.16)"/>
+            <g clip-path="url(#sc)" stroke="#eef0f8" stroke-width="1.3" opacity=".95">
+              <path d="M14 30V100M21 30V100M28 30V100M35 30V100M42 30V100M49 30V100M56 30V100"/>
+              <path d="M0 44H80M0 51H80M0 58H80M0 65H80M0 72H80M0 79H80M0 86H80"/>
+            </g>
+            <circle cx="35" cy="65" r="28" fill="none" stroke="#c4c8da" stroke-width="4"/>
+          </svg>
+        </div>
+        <div class="msg" id="tubmsg" hidden></div>
+      </div>
+    </div>
+    <button type="button" class="rnd" id="rnd">สุ่มตักให้เลย!</button>
+    <p class="count" id="count">กำลังเตรียมไข่…</p>
+  </section>
+
+  <aside class="host" id="host" data-mood="idle">
+    <p class="bubble" id="bubble">ลองตักไข่ดูสิ! ลุ้นรางวัลรับปีใหม่ 2570</p>
+    <img class="santa" id="santa" src="assets/mascot-santa.png" alt="มาสคอตถุงเงินเภสัชใส่ชุดซานตา">
+  </aside>
+</main>
+
+<p class="demo" id="demo" hidden>โหมดทดลอง: ยังไม่ได้เชื่อม Firebase ข้อมูลอยู่ในเบราว์เซอร์นี้เท่านั้น</p>
+
+<div class="reveal" id="reveal" hidden role="dialog" aria-modal="true" aria-live="polite">
+  <canvas id="confetti"></canvas>
+  <div class="bigegg" id="bigegg"><i class="half top"></i><i class="half bot"></i></div>
+  <div class="card" id="card">
+    <p class="kick" id="cKick"></p>
+    <h2 id="cTitle"></h2>
+    <div class="numtag" id="cNum" hidden><small>หมายเลข</small><b></b></div>
+    <p class="note" id="cNote"></p>
+    <button type="button" id="cBtn">ตักต่อเลย</button>
+  </div>
+</div>
+
+<script type="module" src="js/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>หลังบ้าน · ตักไข่ ถุงเงินเภสัช</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chonburi&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="gate" id="gate">
+  <div class="box">
+    <h1>หลังบ้านตักไข่</h1>
+    <p>ใส่รหัสเพื่อจัดการของรางวัล</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" aria-label="รหัสเข้าหลังบ้าน">
+    <button id="pinGo" type="button">เข้าสู่ระบบ</button>
+    <p class="err" id="pinErr" hidden>รหัสไม่ถูกต้อง</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="bar">
+    <div><h1>หลังบ้านตักไข่</h1><p>ถุงเงินเภสัช สวัสดีปีใหม่ 2570</p></div>
+    <span class="chip" id="status">กำลังเชื่อมต่อ…</span>
+  </header>
+
+  <nav class="tabs" role="tablist">
+    <button type="button" role="tab" data-tab="manage" class="on">จัดการของรางวัล</button>
+    <button type="button" role="tab" data-tab="dash">Dashboard สถิติ</button>
+  </nav>
+
+  <main id="tab-manage">
+    <section class="panel stats">
+      <div class="big"><span id="total">0</span><small>ไข่ในกองตอนนี้ (ใบ) นับเฉพาะของที่ติ๊กใส่แล้ว</small></div>
+      <label class="switch">
+        <input type="checkbox" id="open"><span class="track"></span>
+        <span id="openLabel">เปิดให้เล่น</span>
+      </label>
+    </section>
+
+    <section class="panel">
+      <h2>ของรางวัล</h2>
+      <p class="hint">ติ๊ก "ใส่แล้ว" เมื่อนำของชิ้นนั้นลงไปในกองไข่ ของที่ยังไม่ติ๊กจะไม่ถูกสุ่มและไม่นับเป็นไข่ แก้ได้ทันที หน้าผู้เล่นไม่แสดงรายการนี้</p>
+      <ul class="rows" id="rows"></ul>
+      <form class="add" id="addForm">
+        <input id="addName" placeholder="ชื่อของรางวัลใหม่" required aria-label="ชื่อของรางวัลใหม่">
+        <input id="addQty" type="number" min="1" value="1" aria-label="จำนวน">
+        <label class="use addact"><input type="checkbox" id="addAct"><span>ใส่ลงไปจับเลย</span></label>
+        <button type="submit">เพิ่มของรางวัล</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>ไข่ว่าง</h2>
+      <p class="hint">ไข่ที่ไม่ได้รางวัล ปรับจำนวนได้เหมือนของรางวัล</p>
+      <ul class="rows"><li class="row blankrow">
+        <span class="nm">ไข่ว่าง (ไม่ได้รางวัล)</span>
+        <div class="stepper"><button type="button" data-d="-1" aria-label="ลด">−</button><input id="blankQty" type="number" min="0" aria-label="จำนวนไข่ว่าง"><button type="button" data-d="1" aria-label="เพิ่ม">+</button></div>
+        <span class="pct" id="blankPct"></span>
+      </li></ul>
+      <div class="fill">
+        <label>ให้ไข่ทั้งหมดรวมเป็น <input id="target" type="number" min="1" aria-label="จำนวนไข่ทั้งหมด"> ใบ</label>
+        <button type="button" id="fillBtn">ปรับไข่ว่างให้ครบ</button>
+      </div>
+    </section>
+
+    <section class="panel" id="bkPanel">
+      <h2>สำรองข้อมูล (Google Sheet)</h2>
+      <p class="hint" id="bkHint">ส่งสำเนาของรางวัล จำนวน และสถิติไปเก็บใน Google Sheet และกู้คืนกลับมาได้ ทุกครั้งที่มีคนตักไข่จะถูกบันทึกลงแท็บ Draws ด้วย</p>
+      <p class="bkstat" id="bkStat">ยังไม่ได้ตั้งค่า</p>
+      <label class="use autobk"><input type="checkbox" id="autoBk"><span>สำรองอัตโนมัติเมื่อมีการเปลี่ยนแปลง (ต้องเปิดหน้านี้ค้างไว้)</span></label>
+      <div class="actions">
+        <button type="button" id="bkNow" class="solid">สำรองตอนนี้</button>
+        <button type="button" id="bkRestore" class="ghost">กู้คืนจากสำรองล่าสุด</button>
+      </div>
+      <div class="actions fileacts">
+        <button type="button" id="bkDown" class="ghost">ดาวน์โหลดไฟล์ JSON</button>
+        <label class="ghost filebtn">นำเข้าไฟล์ JSON<input type="file" id="bkFile" accept="application/json,.json" hidden></label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>ประวัติการตักล่าสุด</h2>
+      <ol class="log" id="log"></ol>
+      <div class="actions">
+        <button type="button" id="clearLog" class="ghost">ล้างประวัติ</button>
+        <button type="button" id="reset" class="danger">รีเซ็ตเกมเป็นค่าเริ่มต้น</button>
+      </div>
+    </section>
+  </main>
+
+  <main id="tab-dash" hidden>
+    <section class="cards">
+      <div class="card"><span id="dScoops">0</span><small>ตักไปแล้ว (ครั้ง)</small></div>
+      <div class="card win"><span id="dWins">0</span><small>ได้รางวัล (ชิ้น)</small></div>
+      <div class="card"><span id="dBlank">0</span><small>ไข่ว่าง (ใบ)</small></div>
+      <div class="card"><span id="dRate">0%</span><small>อัตราได้รางวัล</small></div>
+      <div class="card"><span id="dLeft">0</span><small>ไข่ที่เหลือในกอง (ใบ)</small></div>
+    </section>
+
+    <section class="panel">
+      <h2>รายการของที่ออกไปแล้ว</h2>
+      <p class="hint">แถบสีแสดงสัดส่วนที่ออกไปแล้วเทียบกับที่เตรียมไว้ทั้งหมด (ออกไปแล้ว + คงเหลือ)</p>
+      <div class="tblwrap"><table class="dtab">
+        <thead><tr><th>ของรางวัล</th><th>สถานะ</th><th>ออกไปแล้ว</th><th>คงเหลือ</th><th class="barcol">ความคืบหน้า</th></tr></thead>
+        <tbody id="dRows"></tbody>
+        <tfoot id="dFoot"></tfoot>
+      </table></div>
+    </section>
+
+    <section class="panel">
+      <h2>ออกล่าสุด</h2>
+      <ol class="log" id="dLog"></ol>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</div>
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

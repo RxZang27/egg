@@ -1,0 +1,213 @@
+:root{
+  --night:#1c0e45; --night2:#3a1a78; --lantern:#e5383b; --gold:#ffc83d;
+  --jade:#1d8b50; --cream:#fff3d1; --ink:#2b1238; --wood:#8a4b1f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100svh; overflow-x:hidden; color:var(--cream);
+  font-family:'Mali','Noto Sans Thai',system-ui,sans-serif;
+  background:
+    radial-gradient(1100px 560px at 50% -8%,#6a32bd 0%,transparent 62%),
+    radial-gradient(circle,rgba(255,200,61,.16) 0 2px,transparent 3px) 0 0/97px 97px,
+    radial-gradient(circle,rgba(255,120,150,.12) 0 3px,transparent 4px) 41px 53px/131px 131px,
+    linear-gradient(180deg,var(--night2),var(--night) 72%);
+  padding-bottom:56px;
+}
+
+/* ธงราว */
+.bunting{position:absolute;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-around;overflow:hidden;pointer-events:none}
+.bunting::before{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:#d9b36b}
+.flag{width:44px;height:50px;margin-top:5px;background:var(--c);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;animation:sway 3.4s ease-in-out var(--d) infinite alternate}
+@keyframes sway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+
+/* หัวเว็บ */
+.top{position:relative;text-align:center;padding:78px 16px 14px}
+.badge{display:none;width:84px;height:84px;margin:0 auto 6px;border-radius:50%;overflow:hidden;border:4px solid var(--cream);background:#fff;box-shadow:0 6px 0 rgba(0,0,0,.25);animation:hop 2.6s ease-in-out infinite}
+.badge img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transform:scale(1.9);transform-origin:50% 34%}
+.brand{
+  display:inline-block;margin:0 0 .35rem;padding:.25em 1.5em;font-weight:700;color:#fff;background:var(--lantern);
+  clip-path:polygon(0 0,100% 0,96% 50%,100% 100%,0 100%,4% 50%);
+}
+h1{
+  margin:0;font-family:'Chonburi','Mali',serif;font-weight:400;line-height:1.25;
+  font-size:clamp(2.5rem,8.5vw,4.8rem);color:var(--gold);
+  text-shadow:0 3px 0 #b3261e,0 6px 0 #7a1710,0 14px 20px rgba(0,0,0,.45);
+}
+.greet{margin:.7rem 0 0;font-weight:700;font-size:clamp(1.1rem,3.4vw,1.55rem)}
+.greet small{display:block;font-weight:400;font-size:.8em;opacity:.85}
+
+/* เวที */
+.stage{
+  display:grid;gap:24px;align-items:end;justify-content:center;padding:10px 16px 0;
+  grid-template-columns:minmax(150px,220px) minmax(0,720px) minmax(200px,260px);
+}
+.poster{
+  margin:0 0 30px;position:relative;background:#fffaf0;padding:10px 10px 12px;border-radius:6px;
+  box-shadow:0 14px 28px rgba(0,0,0,.45);transform:rotate(-3deg);transform-origin:50% 100%;
+  animation:dance 1.3s ease-in-out infinite;cursor:pointer;
+}
+.poster::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:rgba(255,200,61,.75);transform:rotate(2deg)}
+.poster img{display:block;width:100%;border-radius:3px}
+.poster figcaption{margin-top:8px;text-align:center;font-weight:700;color:var(--ink);font-size:.95rem}
+.poster.hop{animation:hop .7s ease-in-out 2}
+@keyframes dance{0%,100%{transform:rotate(-6deg) translateY(0)}25%{transform:rotate(0) translateY(-12px)}50%{transform:rotate(6deg) translateY(0)}75%{transform:rotate(0) translateY(-12px)}}
+body.dancing .poster{animation-duration:.5s}
+body.dancing .badge{animation-duration:.5s}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-3deg)}40%{transform:translateY(-16px) rotate(2deg)}}
+
+/* แผงตักไข่ */
+.stall{min-width:0}
+.awning{
+  position:relative;z-index:2;height:70px;border-radius:14px 14px 0 0;box-shadow:0 6px 0 rgba(0,0,0,.18);
+  background:repeating-linear-gradient(90deg,var(--lantern) 0 48px,#fff7e4 48px 96px);
+}
+.awning::after{
+  content:"";position:absolute;left:0;right:0;bottom:-16px;height:16px;
+  background:
+    radial-gradient(circle at 24px 0,var(--lantern) 23px,transparent 24px) 0 0/96px 16px,
+    radial-gradient(circle at 72px 0,#fff7e4 23px,transparent 24px) 0 0/96px 16px;
+}
+.rim{
+  margin-top:6px;padding:clamp(8px,2vw,16px);border-radius:50%;
+  background:conic-gradient(from 20deg,#a35a26,#6e3714,#b8692f,#6e3714,#a35a26);
+  box-shadow:0 18px 0 -4px #4c260d,0 32px 34px rgba(0,0,0,.5);
+}
+.tub{
+  --ew:36px;position:relative;aspect-ratio:16/12;border-radius:50%;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#58dbe4,#1c93b0 68%,#136688);
+  box-shadow:inset 0 14px 30px rgba(0,60,90,.55),inset 0 0 0 3px rgba(255,255,255,.18);
+  touch-action:manipulation;
+}
+.tub::before{
+  content:"";position:absolute;inset:0;opacity:.75;pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 30% 30%,rgba(255,255,255,.13) 0 2px,transparent 2px 26px);
+  animation:drift 10s linear infinite;
+}
+@keyframes drift{to{background-position:52px 26px}}
+.tub.follow,.tub.follow .egg{cursor:none}
+.pool{position:absolute;inset:0}
+
+/* ไข่ */
+.egg{
+  position:absolute;left:calc(var(--u)*100%);top:calc(var(--v)*100%);
+  width:var(--ew);height:calc(var(--ew)*1.27);margin:0;padding:0;border:0;background:none;
+  transform:translate(-50%,-50%);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .45s cubic-bezier(.3,1.5,.5,1);
+}
+.egg::after{content:"";position:absolute;inset:-8px}
+.egg b{position:absolute;inset:0;animation:drop .6s cubic-bezier(.3,1.6,.5,1) var(--in) backwards;transition:transform .3s,opacity .3s}
+.egg i{
+  position:absolute;inset:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 6%,transparent 17%),radial-gradient(circle at 40% 36%,var(--e1),var(--e2) 88%);
+  box-shadow:inset -4px -6px 8px rgba(120,70,20,.28),0 5px 6px rgba(0,50,70,.38);
+  animation:bob var(--t) ease-in-out var(--d) infinite alternate;
+}
+.c0{--e1:#fffaf0;--e2:#eed9b6}
+.c1{--e1:#f6d3a6;--e2:#d9a06a}
+.c2{--e1:#ffffff;--e2:#e4dccd}
+.egg.pop b{transform:scale(1.5);opacity:0}
+.egg.lifted{z-index:6;transform:translate(-50%,-80%) scale(1.25)}
+.egg:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:50%}
+@media (hover:hover){.egg:hover:not(.lifted){transform:translate(-50%,-56%) scale(1.1)} .egg:hover i{filter:drop-shadow(0 0 7px rgba(255,255,255,.95))}}
+@keyframes drop{from{transform:translateY(-170%) scale(.6);opacity:0}}
+@keyframes bob{from{transform:translateY(-2px) rotate(-4deg)}to{transform:translateY(3px) rotate(4deg)}}
+
+/* ปุ่มสุ่ม */
+.rnd{display:block;margin:18px auto 0;font:inherit;font-weight:700;font-size:1.25rem;color:#5a1010;background:linear-gradient(180deg,#ffe58f,var(--gold));border:3px solid var(--cream);border-radius:99px;padding:.6em 2em;cursor:pointer;box-shadow:0 5px 0 #b3261e,0 12px 18px rgba(0,0,0,.35);animation:pulse 1.8s ease-in-out infinite}
+.rnd:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 #b3261e}
+.rnd:disabled{filter:grayscale(.7);opacity:.6;animation:none;cursor:default}
+.rnd:focus-visible{outline:3px solid var(--cream);outline-offset:4px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+.tub.shuffle::before{animation-duration:1.2s}
+.tub.shuffle .egg b{animation:jig .14s ease-in-out infinite alternate}
+@keyframes jig{from{transform:translate(-3px,2px) rotate(-9deg)}to{transform:translate(3px,-2px) rotate(9deg)}}
+
+/* ที่ตักไข่ */
+.scoop{
+  position:absolute;left:0;top:0;z-index:7;pointer-events:none;opacity:0;
+  width:0;height:0;transition:opacity .15s;
+}
+.scoop.on{opacity:1}
+.scoop.anim{transition:transform .45s cubic-bezier(.3,1.35,.5,1),opacity .15s}
+.scoop svg{position:absolute;width:calc(var(--ew)*2.4);height:calc(var(--ew)*2.4);left:calc(var(--ew)*-.84);top:calc(var(--ew)*-1.56);filter:drop-shadow(0 6px 5px rgba(0,40,60,.45))}
+.ripple{position:absolute;width:var(--ew);height:calc(var(--ew)*.5);border:3px solid rgba(255,255,255,.85);border-radius:50%;transform:translate(-50%,-50%) scale(.3);animation:rip .9s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}
+.msg{position:absolute;inset:0;z-index:8;display:grid;place-items:center;text-align:center;padding:12%;font-weight:700;font-size:clamp(1.1rem,3.6vw,1.7rem);background:rgba(20,8,50,.55);text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.msg[hidden]{display:none}
+.count{margin:12px 0 0;text-align:center;font-weight:600;opacity:.9}
+
+/* มาสคอตซานตา */
+.host{display:flex;flex-direction:column;align-items:center;gap:10px;min-width:0}
+.bubble{
+  position:relative;margin:0;max-width:260px;padding:.7em 1em;border-radius:20px;text-align:center;
+  font-weight:600;font-size:clamp(.95rem,2.6vw,1.1rem);color:var(--ink);background:var(--cream);box-shadow:0 4px 0 rgba(0,0,0,.2);
+}
+.bubble::after{content:"";position:absolute;left:50%;bottom:-10px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--cream);border-bottom:0}
+.santa{width:100%;transform-origin:50% 100%;cursor:pointer;filter:drop-shadow(0 10px 8px rgba(0,0,0,.35));animation:groove 1.6s ease-in-out infinite}
+@keyframes groove{0%,100%{transform:translateX(-7px) rotate(-4deg) scale(1.03,.96)}25%,75%{transform:translateY(-16px) rotate(0) scale(.98,1.03)}50%{transform:translateX(7px) rotate(4deg) scale(1.03,.96)}}
+.host[data-mood=dance] .santa{animation:groove .5s ease-in-out infinite}
+.host[data-mood=scoop] .santa{animation:lean .45s ease-in-out infinite alternate}
+.host[data-mood=prize] .santa{animation:cheer .6s ease-in-out 6}
+.host[data-mood=blank] .santa{animation:oops 1.1s ease-in-out 2}
+.santa.poke{animation:cheer .6s ease-in-out 1 !important}
+@keyframes lean{from{transform:rotate(-4deg) scale(1.02,.98)}to{transform:rotate(4deg) translateY(-6px)}}
+@keyframes cheer{0%,100%{transform:scale(1.04,.94)}40%{transform:translateY(-34px) rotate(-6deg) scale(.96,1.06)}70%{transform:translateY(-20px) rotate(6deg)}}
+@keyframes oops{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg) translateY(4px)}70%{transform:rotate(5deg)}}
+
+.demo{position:fixed;left:50%;bottom:10px;transform:translateX(-50%);margin:0;padding:.3em .9em;border-radius:99px;background:rgba(0,0,0,.6);font-size:.75rem;white-space:nowrap;max-width:94vw;overflow:hidden;text-overflow:ellipsis}
+.demo[hidden]{display:none}
+
+/* หน้าเผยรางวัล */
+.reveal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:16px;background:rgba(20,8,50,.84);backdrop-filter:blur(3px)}
+.reveal[hidden]{display:none}
+#confetti{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.bigegg,.card{grid-area:1/1}
+.bigegg{position:relative;width:min(46vw,190px);aspect-ratio:1/1.27;animation:wobble .45s ease-in-out infinite alternate}
+@keyframes wobble{from{transform:rotate(-11deg)}to{transform:rotate(11deg)}}
+.half{
+  position:absolute;inset:0;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+  background:radial-gradient(circle at 34% 28%,#fff 0 7%,transparent 18%),radial-gradient(circle at 40% 36%,#fffaf0,#e6caa0 88%);
+  box-shadow:inset -8px -12px 16px rgba(120,70,20,.3);
+  transition:transform .55s cubic-bezier(.3,1.4,.5,1),opacity .55s;
+}
+.half.top{clip-path:polygon(0 0,100% 0,100% 52%,90% 43%,80% 54%,70% 43%,60% 54%,50% 43%,40% 54%,30% 43%,20% 54%,10% 43%,0 52%)}
+.half.bot{clip-path:polygon(0 52%,10% 43%,20% 54%,30% 43%,40% 54%,50% 43%,60% 54%,70% 43%,80% 54%,90% 43%,100% 52%,100% 100%,0 100%)}
+.reveal.cracked .bigegg{animation:none;pointer-events:none}
+.reveal.cracked .half.top{transform:translate(-34px,-100px) rotate(-26deg);opacity:0}
+.reveal.cracked .half.bot{transform:translateY(46px) rotate(6deg);opacity:0}
+.reveal.plain .bigegg{display:none}
+.card{
+  position:relative;z-index:2;width:min(90vw,390px);padding:26px 24px 22px;border-radius:22px;text-align:center;
+  opacity:0;transform:scale(.55) translateY(30px);pointer-events:none;
+  transition:transform .55s cubic-bezier(.3,1.5,.5,1) .1s,opacity .25s .1s;
+}
+.reveal.cracked .card{opacity:1;transform:none;pointer-events:auto}
+.reveal.prize .card{color:#5a1010;background:linear-gradient(160deg,#ffe58f,#ffc83d);border:4px solid var(--cream);outline:3px dashed var(--lantern);outline-offset:-13px}
+.reveal.blank .card,.reveal.plain .card{color:var(--ink);background:var(--cream);border:4px solid #fff}
+.kick{margin:0;font-weight:700;font-size:1.05rem}
+.card h2{margin:.25em 0 .2em;font-family:'Chonburi','Mali',serif;font-weight:400;font-size:clamp(1.8rem,7vw,2.4rem);line-height:1.3;overflow-wrap:anywhere}
+.numtag{display:inline-grid;margin:.2rem 0 .8rem;padding:.2em 1.4em .1em;border-radius:18px;background:var(--lantern);color:#fff;box-shadow:0 4px 0 #8f1d20;animation:pulse 1.4s ease-in-out infinite}
+.numtag[hidden]{display:none}
+.numtag small{font-weight:700;font-size:.9rem}
+.numtag b{font-family:'Chonburi','Mali',serif;font-weight:400;font-size:clamp(2.6rem,12vw,3.6rem);line-height:1.1}
+.note{margin:0 0 1rem;font-size:.95rem}
+.card button{font:inherit;font-weight:700;font-size:1.05rem;color:#fff;background:var(--lantern);border:0;border-radius:99px;padding:.65em 1.8em;cursor:pointer;box-shadow:0 4px 0 #8f1d20}
+.card button:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1d20}
+.card button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+/* จอเล็ก */
+@media (max-width:1020px){
+  .badge{display:block}
+  .top{padding-top:74px}
+  .stage{grid-template-columns:minmax(0,640px)}
+  .poster{display:none}
+  .host{flex-direction:row-reverse;align-items:flex-end;gap:0;margin-top:-6vw}
+  .santa{width:min(44vw,250px);flex:none}
+  .bubble{flex:1;max-width:none;margin-bottom:14vw}
+  .bubble::after{left:auto;right:-10px;bottom:auto;top:50%;margin:-10px 0 0;border:10px solid transparent;border-left-color:var(--cream);border-right:0}
+}
+@media (max-width:700px){.tub{aspect-ratio:1/1.2}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+}
